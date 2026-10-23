@@ -534,6 +534,63 @@ i {
   -webkit-transform: rotate(0deg) scale(1);
   transform: rotate(0deg) scale(1);
 }
+.top-bar__lang {
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  margin-right: auto;
+  padding-left: 1rem;
+  position: relative;
+  z-index: 10;
+}
+@media (max-width: 1100px) {
+  .top-bar__lang {
+    height: 44px;
+    padding-left: 1.5rem;
+  }
+}
+.top-bar__lang-item {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid #F4C430;
+  font-family: "Tenor Sans", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #F4C430;
+  background-color: transparent;
+  -webkit-transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.top-bar__lang-item + .top-bar__lang-item {
+  border-left: none;
+}
+.top-bar__lang-item.is-current {
+  background-color: #F4C430;
+  color: #000000;
+  cursor: default;
+}
+.top-bar__lang-item:not(.is-current):hover, .top-bar__lang-item:not(.is-current):focus-visible {
+  background-color: rgba(244, 196, 48, 0.15);
+  color: #F4C430;
+}
 .top-bar__nav {
   position: absolute;
   top: 0;

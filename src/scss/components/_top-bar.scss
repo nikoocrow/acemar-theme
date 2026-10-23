@@ -3,6 +3,9 @@
 // Menú superior con ícono "i"
 // ============================================
 
+// Toggle de idioma: cada casilla es un cuadrado de este lado
+$top-bar-lang-size: 26px;
+
 .top-bar {
     position: relative;
     width: 100%;
@@ -88,6 +91,62 @@
                 opacity: 1;
                 transform: rotate(0deg) scale(1);
             }
+        }
+    }
+
+    // ----------------------------------------
+    // Toggle de idioma ES | EN (Polylang)
+    // Siempre visible en la esquina izquierda; margin-right: auto lo separa de
+    // la "i", que sigue a la derecha
+    // ----------------------------------------
+    &__lang {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        margin-right: auto;
+        padding-left: $spacing-sm;
+        position: relative;
+        z-index: 10; // por encima del menú abierto (desktop y overlay mobile)
+
+        @include respond-to(nav) {
+            height: 44px;
+            padding-left: $spacing-md;
+        }
+    }
+
+    &__lang-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: $top-bar-lang-size;
+        height: $top-bar-lang-size;
+        border: 1px solid $color-primary;
+        font-family: $font-body;
+        font-size: 0.6875rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        line-height: 1;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: $color-primary;
+        background-color: transparent;
+        transition: background-color 0.2s ease, color 0.2s ease;
+
+        // Las casillas comparten borde
+        & + & {
+            border-left: none;
+        }
+
+        &.is-current {
+            background-color: $color-primary;
+            color: $color-secondary;
+            cursor: default;
+        }
+
+        &:not(.is-current):hover,
+        &:not(.is-current):focus-visible {
+            background-color: rgba($color-primary, 0.15);
+            color: $color-primary;
         }
     }
 
