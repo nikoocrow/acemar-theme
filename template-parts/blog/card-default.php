@@ -8,7 +8,7 @@
  */
 
 $thumbnail = get_the_post_thumbnail_url(get_the_ID(), 'medium');
-$cta_text = get_field('blog_cta_text') ?: 'Seguir leyendo';
+$cta_text = get_field('blog_cta_text') ?: __('Seguir leyendo', 'acemar');
 $excerpt = get_field('blog_excerpt_custom') ?: get_the_excerpt();
 ?>
 

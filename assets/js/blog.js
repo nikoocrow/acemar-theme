@@ -76,7 +76,7 @@
                     }
                 },
                 error: function() {
-                    alert('Error al cargar más posts. Por favor intenta de nuevo.');
+                    alert(acemarBlog.errorText || 'Error al cargar más posts. Por favor intenta de nuevo.');
                 },
                 complete: function() {
                     $button.removeClass('loading').text(acemarBlog.loadMoreText || 'Ver más');

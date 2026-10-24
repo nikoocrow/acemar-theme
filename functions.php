@@ -53,6 +53,7 @@ if ( acemar_check_acf_dependency() ) {
 }
 require_once get_template_directory() . '/inc/custom-post-types.php';
 require_once get_template_directory() . '/inc/block-alignment.php';
+require_once get_template_directory() . '/inc/polylang.php';
 
 // ============================================================
 // THEME SETUP
@@ -133,6 +134,7 @@ function acemar_enqueue_assets() {
             'ajaxUrl'      => admin_url('admin-ajax.php'),
             'nonce'        => wp_create_nonce('acemar_blog_nonce'),
             'loadMoreText' => get_theme_mod('blog_load_more_text', 'Ver más'),
+            'errorText'    => __('Error al cargar más posts. Por favor intenta de nuevo.', 'acemar'),
         ));
     }
 

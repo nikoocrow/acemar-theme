@@ -153,7 +153,7 @@ for ( $i = 1; $i <= 10; $i++ ) {
 <!-- GALERÍA -->
 <?php if ( $galeria ) : ?>
 <section class="proyecto-galeria">
-    <div class="proyecto-galeria__slider splide" id="proyecto-splide" aria-label="Galería del proyecto">
+    <div class="proyecto-galeria__slider splide" id="proyecto-splide" aria-label="<?php esc_attr_e( 'Galería del proyecto', 'acemar' ); ?>">
         <div class="splide__track">
             <ul class="splide__list">
                 <?php foreach ( $galeria as $imagen ) : ?>
@@ -171,10 +171,10 @@ for ( $i = 1; $i <= 10; $i++ ) {
             </ul>
         </div>
         <div class="splide__arrows proyecto-galeria__arrows">
-            <button class="splide__arrow splide__arrow--prev proyecto-galeria__arrow" type="button" aria-label="Anterior">
+            <button class="splide__arrow splide__arrow--prev proyecto-galeria__arrow" type="button" aria-label="<?php esc_attr_e( 'Anterior', 'acemar' ); ?>">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <button class="splide__arrow splide__arrow--next proyecto-galeria__arrow" type="button" aria-label="Siguiente">
+            <button class="splide__arrow splide__arrow--next proyecto-galeria__arrow" type="button" aria-label="<?php esc_attr_e( 'Siguiente', 'acemar' ); ?>">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
         </div>
@@ -182,17 +182,17 @@ for ( $i = 1; $i <= 10; $i++ ) {
 
     <!-- Lightbox -->
     <div class="proyecto-lightbox" id="proyecto-lightbox" role="dialog" aria-modal="true" hidden>
-        <button class="proyecto-lightbox__close" id="lightbox-close" aria-label="Cerrar">
+        <button class="proyecto-lightbox__close" id="lightbox-close" aria-label="<?php esc_attr_e( 'Cerrar', 'acemar' ); ?>">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         </button>
-        <button class="proyecto-lightbox__nav proyecto-lightbox__nav--prev" id="lightbox-prev" aria-label="Anterior">
+        <button class="proyecto-lightbox__nav proyecto-lightbox__nav--prev" id="lightbox-prev" aria-label="<?php esc_attr_e( 'Anterior', 'acemar' ); ?>">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="proyecto-lightbox__content">
             <img src="" alt="" id="lightbox-img" />
             <p class="proyecto-lightbox__caption" id="lightbox-caption"></p>
         </div>
-        <button class="proyecto-lightbox__nav proyecto-lightbox__nav--next" id="lightbox-next" aria-label="Siguiente">
+        <button class="proyecto-lightbox__nav proyecto-lightbox__nav--next" id="lightbox-next" aria-label="<?php esc_attr_e( 'Siguiente', 'acemar' ); ?>">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="proyecto-lightbox__backdrop" id="lightbox-backdrop"></div>
@@ -203,7 +203,7 @@ for ( $i = 1; $i <= 10; $i++ ) {
 <!-- RELACIONADOS -->
 <?php if ( $relacionados ) : ?>
 <section class="proyecto-relacionados">
-    <p class="proyecto-relacionados__titulo">Otros proyectos que podrían interesarte</p>
+    <p class="proyecto-relacionados__titulo"><?php esc_html_e( 'Otros proyectos que podrían interesarte', 'acemar' ); ?></p>
     <div class="proyecto-relacionados__inner<?php echo count( $relacionados ) === 1 ? ' proyecto-relacionados__inner--solo' : ''; ?>">
         <?php foreach ( $relacionados as $rel ) :
             $rel_img   = get_the_post_thumbnail_url( $rel->ID, 'large' );
