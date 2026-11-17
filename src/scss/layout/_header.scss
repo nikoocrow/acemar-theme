@@ -37,6 +37,9 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        // Compensa el padding para que las líneas queden al mismo margen
+        // del borde que el logo.
+        margin-right: -0.5rem;
     }
 
     &__icon {
@@ -457,13 +460,25 @@
                 transform: scale(1.05);
             }
 
+            // El SVG solo trae viewBox (sin width/height): sin un ancho
+            // explícito se colapsa a 0 cuando la caja del enlace es auto.
             @include respond-to(nav) {
+                width: 120px;
                 max-width: 120px;
             }
 
             @include respond-to(mobile) {
+                width: 100px;
                 max-width: 100px;
             }
+        }
+
+        // Con menú hamburguesa la caja de 200px centraba el logo y lo dejaba
+        // corrido hacia dentro: se ajusta al logo y se pega al borde, igual
+        // que la hamburguesa del otro lado.
+        @include respond-to(nav) {
+            width: auto !important;
+            justify-content: flex-start;
         }
     }
 }

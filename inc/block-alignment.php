@@ -83,8 +83,8 @@ add_action('enqueue_block_editor_assets', 'acemar_enqueue_alignment_editor_asset
  * `enqueue_block_assets` corre tanto en el frontend como dentro del iframe del
  * editor, así que una sola regla cubre los dos lados.
  *
- * `hyphens` evita los "ríos" de espacio típicos del texto justificado; depende
- * del atributo lang del <html>, que WordPress ya imprime.
+ * `hyphens:none` desactiva la separación silábica: preferimos espacios entre
+ * palabras más anchos antes que cortar palabras con guion a final de línea.
  */
 function acemar_text_align_justify_css() {
     wp_add_inline_style(
@@ -92,8 +92,8 @@ function acemar_text_align_justify_css() {
         '.has-text-align-justify{'
         . 'text-align:justify;'
         . 'text-justify:inter-word;'
-        . '-webkit-hyphens:auto;'
-        . 'hyphens:auto;'
+        . '-webkit-hyphens:none;'
+        . 'hyphens:none;'
         . '}'
     );
 }
@@ -130,8 +130,8 @@ function acemar_proyecto_justify_editor_css() {
         '.editor-styles-wrapper .block-editor-block-list__layout{'
         . 'text-align:justify;'
         . 'text-justify:inter-word;'
-        . '-webkit-hyphens:auto;'
-        . 'hyphens:auto;'
+        . '-webkit-hyphens:none;'
+        . 'hyphens:none;'
         . '}'
     );
 }
