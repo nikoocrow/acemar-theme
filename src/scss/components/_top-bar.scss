@@ -1,6 +1,6 @@
 // ============================================
 // Top Bar - Acemar Theme
-// Menú superior con ícono "i"
+// Desktop: links siempre visibles · Mobile/tablet (≤ $breakpoint-nav): hamburguesa
 // ============================================
 
 // Toggle de idioma: cada casilla es un cuadrado de este lado
@@ -34,11 +34,11 @@ $top-bar-lang-size: 26px;
     }
 
     // ----------------------------------------
-    // Trigger: ícono "i" / "x"
+    // Trigger: hamburguesa / "x" — solo mobile/tablet
     // ----------------------------------------
     &__trigger {
         flex-shrink: 0;
-        display: flex;
+        display: none; // desktop: los links van siempre visibles
         align-items: center;
         justify-content: center;
         background: none;
@@ -51,6 +51,7 @@ $top-bar-lang-size: 26px;
         transition: opacity 0.2s ease;
 
         @include respond-to(nav) {
+            display: flex;
             height: 44px;
             padding: 0 $spacing-md;
         }
@@ -64,13 +65,14 @@ $top-bar-lang-size: 26px;
             height: 36px;
         }
 
-        .icon-info,
+        .icon-menu,
         .icon-close {
             position: absolute;
+            color: $color-primary;
             transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
         }
 
-        .icon-info {
+        .icon-menu {
             opacity: 1;
             transform: rotate(0deg) scale(1);
         }
@@ -78,11 +80,10 @@ $top-bar-lang-size: 26px;
         .icon-close {
             opacity: 0;
             transform: rotate(-45deg) scale(0.7);
-            color: $color-primary;
         }
 
         &.is-active {
-            .icon-info {
+            .icon-menu {
                 opacity: 0;
                 transform: rotate(45deg) scale(0.7);
             }
@@ -151,28 +152,13 @@ $top-bar-lang-size: 26px;
     }
 
     // ----------------------------------------
-    // Nav: desktop → slide desde la derecha
+    // Nav: desktop → links siempre visibles, alineados a la derecha
     // ----------------------------------------
     &__nav {
-        position: absolute;
-        top: 0;
-        right: 44px;
         height: 40px;
         display: flex;
         align-items: center;
-
-        transform: translateX(calc(100% + 44px));
-        opacity: 0;
-        pointer-events: none;
-        transition:
-            transform 0.4s cubic-bezier(0.23, 1, 0.32, 1),
-            opacity 0.3s ease;
-
-        &.nav-open {
-            transform: translateX(0);
-            opacity: 1;
-            pointer-events: auto;
-        }
+        padding-right: $spacing-sm;
 
         // ----------------------------------------
         // Nav: mobile → dropdown hacia abajo
@@ -198,7 +184,7 @@ $top-bar-lang-size: 26px;
             justify-content: center;
             justify-content: safe center; // evita recortar arriba si no entra
 
-            transform: none;
+            padding-right: 0;
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
@@ -233,7 +219,7 @@ $top-bar-lang-size: 26px;
                 justify-content: center;
                 width: 100%;
                 background-color: transparent;
-                // Aire arriba para no quedar debajo del botón "i"
+                // Aire arriba para no quedar debajo del botón hamburguesa
                 padding: 6rem $spacing-md 3rem;
             }
 
